@@ -110,7 +110,7 @@ let rec driver_loop d =
     | `Unblock -> ()
     | `Timeout ->
         Atomic.set d.next_timeout Mtime.max_stamp;
-        Curl.Multi.action_timeout d.mt
+        ignore (Curl.Multi.action_timeout' d.mt)
     | `Read fd -> ignore (Curl.Multi.action d.mt fd EV_IN)
     | `Write fd -> ignore (Curl.Multi.action d.mt fd EV_OUT)
     in
